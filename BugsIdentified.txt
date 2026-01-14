@@ -1,0 +1,45 @@
+
+Bugs Identified
+================================
+Issue 1 — Playwright lifecycle is handled incorrectly
+---------------------------------------------------
+Problem
+- The code starts Playwright or the browser but doesn't ensure a proper startup/shutdown lifecycle. In short: browser processes are launched without a reliable way to close them.
+
+Why this is a bug
+- Leaving browser processes running can leak system resources and cause tests to hang or interfere with later runs. Tests that don't reliably clean up are flaky and hard to debug.
+
+Fix (example)
+- Make sure you create and dispose Playwright/browser objects using a deterministic pattern (a `using`/`await using` or equivalent). Example:
+using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
+await using var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+
+---------------------------------------------------
+Issue 2 — Using fixed sleeps instead of Playwright waits
+-------------------------------------------------------
+Problem
+- The code uses hard `sleep` delays (for example `Thread.Sleep` or `Task.Delay`) to wait for UI elements instead of using Playwright's waiting APIs.
+
+Why this is a bug
+- Fixed sleeps make tests fragile: they either wait too long (wasting time) or not long enough (causing intermittent failures on slower machines or CI). Reliable tests should wait for specific conditions (element visible, network idle, navigation finished).
+
+Fix (example)
+- Replace fixed delays with Playwright waits and locator-based waits. Example:
+var search = page.Locator("input[placeholder='Search for anything']");
+await search.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
+
+---------------------------------------------------
+Issue 3 — Missing assertions (test doesn't actually verify behavior)
+------------------------------------------------------------------
+Problem
+- The test performs actions and collects results but never asserts that the expected outcome occurred (for example: no assertion that results exist or match the query).
+
+Why this is a bug
+- Without assertions the test can't fail when the feature is broken. A script that only performs clicks but doesn't validate results is not a useful automated test.
+
+Fix (example)
+- Add explicit assertions after the application reaches the expected state. Example:
+var results = page.Locator("li.s-item");
+await results.First.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible });
+await Expect(results).ToHaveCountGreaterThanAsync(0);
+

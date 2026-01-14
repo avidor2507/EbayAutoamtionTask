@@ -1,0 +1,30 @@
+
+Automation E2E - Architecture Overview
+-------------------------------------
+
+This project is a Playwright-based end-to-end test suite implemented in .NET (net5.0). Tests are written using MSTest and extend Playwright's `PageTest` to drive browser interactions.
+
+High-level layers and responsibilities
+- Test layer: `Tests.cs` contains orchestrating test scenarios (setup, high-level flows, assertions).
+- Flows layer: classes under `Flows/` (e.g., `BaseFlow`, `CartFlows`, `ItemListFlows`, `LoginFlows`) implement user-centric business flows by composing page actions and header interactions.
+- Pages layer: classes under `Pages/` represent page objects (e.g., `HomePage`, `ItemPage`, `CartPage`) and page sections/elements. Pages inherit from `BasePage` which provides common wait/validation behavior.
+- Core utilities: `Core/` includes `PageHolder` (page lifecycle), `LocatorHandler` (locator operations/assertions), and other shared helpers.
+- Elements & Extensions: reusable UI element wrappers and assertion extensions live under `Elements/` and `Extensions/`.
+
+Design patterns and conventions
+- Page Object Model (POM): pages encapsulate locators and actions; flows orchestrate multiple pages to represent user journeys.
+- Single-responsibility: Flows focus on business flows; Pages focus on UI actions/locators; Core contains infrastructure common to both.
+- Shared locator/assertion helper (`LocatorHandler`) centralizes waiting and visibility/assertion logic.
+
+How tests run
+- Tests inherit from Playwright's `PageTest` (MSTest integration). Typical run is via `dotnet test` in the `Automation.EbayTests` project. Playwright CLI/bootstrap may be required if browser binaries are missing.
+
+Where to look next
+- Entry tests: `Automation.EbayTests/Tests.cs` shows an example scenario covering login, search, add-to-cart and assertions.
+- Flows: `Automation.EbayTests/Flows/` for business logic composition.
+- Pages: `Automation.EbayTests/Pages/` for element locators and page-specific helpers.
+
+Notes & TODOs
+- Consider moving test configuration (baseUrl, credentials, queries) out of `Tests.cs` into a configuration file (JSON or runsettings) as indicated by TODO.
+- Adding logs and screenshot options.
+
