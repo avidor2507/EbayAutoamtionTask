@@ -1,0 +1,55 @@
+## Build results
+bin/
+obj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider / JetBrains
+.idea/
+*.sln.iml
+
+## VS Code
+.vscode/
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Logs
+*.log
+
+## Test results
+TestResults/
+*.trx
+
+## Playwright
+playwright-report/
+playwright/.cache/
+
+## NuGet
+packages/
+*.nupkg
+.nuget/
+.nuget/packages/
+
+## Environment / secrets
+.env
+.env.*
+secrets.json
+
+## Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+## Publish
+publish/
+
+## Temporary files
+*.tmp
+*.temp

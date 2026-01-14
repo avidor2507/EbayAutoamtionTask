@@ -1,0 +1,28 @@
+﻿<RunSettings>
+	<!-- MSTest adapter -->
+	<MSTest>
+		
+	</MSTest>
+	<!-- General run configuration -->
+	<RunConfiguration>
+		<EnvironmentVariables>
+			<!-- For debugging selectors, it's recommend to set the following environment variable -->
+			<!--<DEBUG>pw:api</DEBUG>-->
+		</EnvironmentVariables>
+	</RunConfiguration>
+	<!-- Playwright -->
+	<Playwright>
+		<BrowserName>chromium</BrowserName>
+		<ExpectTimeout>5000</ExpectTimeout>
+		<ActionTimeout>10000</ActionTimeout>
+		<LaunchOptions>
+			<Headless>False</Headless>
+			<Viewport>
+				<Width>1920</Width>
+				<Height>1080</Height>
+			</Viewport>
+		</LaunchOptions>
+		<Tracing>OnFailure</Tracing>
+		<Screenshots>OnFailure</Screenshots>
+	</Playwright>
+</RunSettings>
